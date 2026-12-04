@@ -25,6 +25,7 @@
 
 package cn.herodotus.dante.security.domain;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.common.base.MoreObjects;
 import io.swagger.v3.oas.annotations.media.Schema;
 
@@ -40,6 +41,9 @@ public class AccessPrincipal {
 
     @Schema(name = "后回调时带的参数code", title = "访问AuthorizeUrl后回调时带的参数code")
     private String code;
+
+    @Schema(name = "后回调时带的参数state", title = "用于和请求AuthorizeUrl前的state比较，防止CSRF攻击")
+    private String state;
 
     /* ---------- 微信小程序常用参数 ---------- */
 
@@ -70,19 +74,19 @@ public class AccessPrincipal {
     /* ---------- Just Auth 标准参数 ---------- */
 
     @Schema(name = "后回调时带的参数auth_code", title = "该参数目前只使用于支付宝登录")
-    private String auth_code;
-
-    @Schema(name = "后回调时带的参数state", title = "用于和请求AuthorizeUrl前的state比较，防止CSRF攻击")
-    private String state;
+    @JsonProperty("auth_code")
+    private String alipayAuthCode;
 
     @Schema(name = "华为授权登录接受code的参数名")
-    private String authorization_code;
+    @JsonProperty("authorization_code")
+    private String huaweiAuthorizationCode;
 
     @Schema(name = "回调后返回的oauth_token", title = "Twitter回调后返回的oauth_token")
-    private String oauth_token;
+    @JsonProperty("oauth_token")
+    private String twitterOAuthToken;
 
     @Schema(name = "回调后返回的oauth_verifier", title = "Twitter回调后返回的oauth_verifier")
-    private String oauth_verifier;
+    private String twitterOAuthVerifier;
 
     /* ---------- 手机短信验证码 ---------- */
 
@@ -161,12 +165,12 @@ public class AccessPrincipal {
         this.signature = signature;
     }
 
-    public String getAuth_code() {
-        return auth_code;
+    public String getAlipayAuthCode() {
+        return alipayAuthCode;
     }
 
-    public void setAuth_code(String auth_code) {
-        this.auth_code = auth_code;
+    public void setAlipayAuthCode(String alipayAuthCode) {
+        this.alipayAuthCode = alipayAuthCode;
     }
 
     public String getState() {
@@ -177,28 +181,28 @@ public class AccessPrincipal {
         this.state = state;
     }
 
-    public String getAuthorization_code() {
-        return authorization_code;
+    public String getHuaweiAuthorizationCode() {
+        return huaweiAuthorizationCode;
     }
 
-    public void setAuthorization_code(String authorization_code) {
-        this.authorization_code = authorization_code;
+    public void setHuaweiAuthorizationCode(String huaweiAuthorizationCode) {
+        this.huaweiAuthorizationCode = huaweiAuthorizationCode;
     }
 
-    public String getOauth_token() {
-        return oauth_token;
+    public String getTwitterOAuthToken() {
+        return twitterOAuthToken;
     }
 
-    public void setOauth_token(String oauth_token) {
-        this.oauth_token = oauth_token;
+    public void setTwitterOAuthToken(String twitterOAuthToken) {
+        this.twitterOAuthToken = twitterOAuthToken;
     }
 
-    public String getOauth_verifier() {
-        return oauth_verifier;
+    public String getTwitterOAuthVerifier() {
+        return twitterOAuthVerifier;
     }
 
-    public void setOauth_verifier(String oauth_verifier) {
-        this.oauth_verifier = oauth_verifier;
+    public void setTwitterOAuthVerifier(String twitterOAuthVerifier) {
+        this.twitterOAuthVerifier = twitterOAuthVerifier;
     }
 
     public String getMobile() {
@@ -221,11 +225,11 @@ public class AccessPrincipal {
                 .add("unionId", unionId)
                 .add("rawData", rawData)
                 .add("signature", signature)
-                .add("auth_code", auth_code)
+                .add("auth_code", alipayAuthCode)
                 .add("state", state)
-                .add("authorization_code", authorization_code)
-                .add("oauth_token", oauth_token)
-                .add("oauth_verifier", oauth_verifier)
+                .add("authorization_code", huaweiAuthorizationCode)
+                .add("oauth_token", twitterOAuthToken)
+                .add("oauth_verifier", twitterOAuthVerifier)
                 .add("mobile", mobile)
                 .toString();
     }

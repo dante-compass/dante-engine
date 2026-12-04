@@ -31,11 +31,11 @@ import cn.herodotus.dante.assistant.access.definition.domain.AccessUserDetails;
 import cn.herodotus.dante.assistant.access.exception.AccessIdentityVerificationFailedException;
 import cn.herodotus.dante.security.domain.AccessPrincipal;
 import org.apache.commons.lang3.ObjectUtils;
-import org.dromara.anduin.model.AuthCallback;
-import org.dromara.anduin.model.AuthResponse;
-import org.dromara.anduin.model.AuthToken;
-import org.dromara.anduin.model.AuthUser;
-import org.dromara.anduin.request.AuthRequest;
+import org.dromara.anduin.definition.AuthRequest;
+import org.dromara.anduin.domain.AuthCallback;
+import org.dromara.anduin.domain.AuthResponse;
+import org.dromara.anduin.domain.AuthToken;
+import org.dromara.anduin.domain.AuthUserInfo;
 
 /**
  * <p>Description: Anduin 接入处理器 </p>
@@ -66,41 +66,41 @@ public class AnduinAccessHandler implements AccessHandler {
 
         AuthCallback authCallback = AuthCallback.builder()
                 .code(accessPrincipal.getCode())
-                .auth_code(accessPrincipal.getAuth_code())
                 .state(accessPrincipal.getState())
-                .authorization_code(accessPrincipal.getAuthorization_code())
-                .oauth_token(accessPrincipal.getOauth_token())
-                .oauth_verifier(accessPrincipal.getOauth_verifier())
+                .alipayAuthCode(accessPrincipal.getAlipayAuthCode())
+                .huaweiAuthorizationCode(accessPrincipal.getHuaweiAuthorizationCode())
+                .twitterOAuthToken(accessPrincipal.getTwitterOAuthToken())
+                .twitterOAuthVerifier(accessPrincipal.getTwitterOAuthVerifier())
                 .build();
 
-        AuthResponse<AuthUser> response = authRequest.login(authCallback);
+        AuthResponse<AuthUserInfo> response = authRequest.login(authCallback);
         if (response.ok()) {
-            AuthUser authUser = response.getData();
-            return convertAuthUserToAccessUserDetails(authUser);
+            AuthUserInfo user = response.getData();
+            return convertAuthUserToAccessUserDetails(user);
         }
 
-        throw new AccessIdentityVerificationFailedException(response.getMsg());
+        throw new AccessIdentityVerificationFailedException(response.getMessage());
     }
 
-    private AccessUserDetails convertAuthUserToAccessUserDetails(AuthUser authUser) {
-        AccessUserDetails sysSocialUser = new AccessUserDetails();
-        sysSocialUser.setUuid(authUser.getUuid());
-        sysSocialUser.setUsername(authUser.getUsername());
-        sysSocialUser.setNickname(authUser.getNickname());
-        sysSocialUser.setAvatar(authUser.getAvatar());
-        sysSocialUser.setBlog(authUser.getBlog());
-        sysSocialUser.setCompany(authUser.getCompany());
-        sysSocialUser.setLocation(authUser.getLocation());
-        sysSocialUser.setEmail(authUser.getEmail());
-        sysSocialUser.setRemark(authUser.getRemark());
-        sysSocialUser.setGender(authUser.getGender());
-        sysSocialUser.setSource(authUser.getSource());
-        AuthToken authToken = authUser.getToken();
+    private AccessUserDetails convertAuthUserToAccessUserDetails(AuthUserInfo source) {
+        AccessUserDetails target = new AccessUserDetails();
+        target.setUuid(source.getUuid());
+        target.setUsername(source.getUsername());
+        target.setNickname(source.getNickname());
+        target.setAvatar(source.getAvatar());
+        target.setBlog(source.getBlog());
+        target.setCompany(source.getCompany());
+        target.setLocation(source.getLocation());
+        target.setEmail(source.getEmail());
+        target.setRemark(source.getRemark());
+        target.setGender(source.getGender());
+        target.setSource(source.getSource());
+        AuthToken authToken = source.getToken();
         if (ObjectUtils.isNotEmpty(authToken)) {
-            setAccessUserInfo(sysSocialUser, authToken.getAccessToken(), authToken.getExpireIn(), authToken.getRefreshToken(), authToken.getRefreshTokenExpireIn(), authToken.getScope(), authToken.getTokenType(), authToken.getUid(), authToken.getOpenId(), authToken.getAccessCode(), authToken.getUnionId());
+            setAccessUserInfo(target, authToken.getAccessToken(), authToken.getExpireIn(), authToken.getRefreshToken(), authToken.getRefreshTokenExpireIn(), authToken.getScope(), authToken.getTokenType(), authToken.getUid(), authToken.getOpenId(), authToken.getAccessCode(), authToken.getUnionId());
         }
 
-        return sysSocialUser;
+        return target;
     }
 
     private void setAccessUserInfo(AccessUserDetails accessUserDetails, String accessToken, Integer expireIn, String refreshToken, Integer refreshTokenExpireIn, String scope, String tokenType, String uid, String openId, String accessCode, String unionId) {
