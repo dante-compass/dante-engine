@@ -42,7 +42,7 @@
     <name>${project.artifactId}</name>
     <packaging>pom</packaging>
 
-    <description>Dante Engine</description>
+    <description>Dante Engine - Dante Cloud 云原生微服务基座组件库</description>
 
     <url>https://github.com/dante-compass/dante-engine</url>
 
