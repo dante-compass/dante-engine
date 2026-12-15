@@ -33,17 +33,22 @@
 
     <link rel="stylesheet" type="text/css" href="/webjars/bootstrap/dist/css/bootstrap.min.css" th:href="@{/webjars/bootstrap/dist/css/bootstrap.min.css}">
     <link rel="stylesheet" type="text/css" href="/webjars/tabler__core/dist/css/tabler.min.css" th:href="@{/webjars/tabler__core/dist/css/tabler.min.css}">
+    <link rel="stylesheet" type="text/css" href="/webjars/tabler__core/dist/css/tabler-themes.min.css" th:href="@{/webjars/tabler__core/dist/css/tabler-themes.min.css}">
     <link rel="stylesheet" type="text/css" href="/webjars/inter-ui/inter.css" th:href="@{/webjars/inter-ui/inter.css}">
     <link rel="stylesheet" type="text/css" href="/webjars/sweetalert2/dist/sweetalert2.min.css" th:href="@{/webjars/sweetalert2/dist/sweetalert2.min.css}">
 </head>
-<body class="d-flex flex-column">
-<div class="row g-0 flex-fill">
+<body class="d-flex flex-column bg-surface">
+
+<script type="text/javascript" src="/webjars/tabler__core/dist/js/tabler-theme.min.js" th:src="@{/webjars/tabler__core/dist/js/tabler-theme.min.js}"></script>
+
+<main id="content" class="row g-0 flex-fill">
     <div class="col-12 col-lg-6 col-xl-4 border-top-wide border-primary d-flex flex-column justify-content-center">
-        <div class="container container-tight px-lg-5">
+        <div class="container container-tight my-5 px-lg-5">
             <div class="text-center mb-4">
                 <a href="https://www.herodotus.cn" class="navbar-brand navbar-brand-autodark"><img th:src="@{/herodotus/images/herodotus-cloud.png}" height="220" alt=""></a>
             </div>
-            <div class="card card-md">
+            <div class="card">
+                <div class="card-status-top bg-primary"></div>
                 <div class="card-body">
                     <h2 class="h3 text-center mb-4">
                         登录到您的帐户
@@ -53,11 +58,11 @@
                     </div>
                     <form id="login-form" role="form" th:action="@{/login}" method="POST" autocomplete="off">
                         <div class="mb-3">
-                            <label for="tank" class="form-label required">用户名</label>
+                            <label for="tank" class="form-label text-secondary required">用户名</label>
                             <input id="tank" type="text" class="form-control" placeholder="请输入用户名" autocomplete="off" required>
                         </div>
                         <div class="mb-3">
-                            <label for="fighter" class="form-label required">
+                            <label for="fighter" class="form-label text-secondary required">
                                 密码
                                 <span th:if="${show_forgot_password_url} == true" class="form-label-description"><a th:href="${forgot_password_url}">忘记密码</a></span>
                             </label>
@@ -68,7 +73,7 @@
                         <div th:if="${show_verification_code} == true" class="row">
                             <div class="col-md-7">
                                 <div class="mb-3">
-                                    <label for="missile" class="form-label required">验证码</label>
+                                    <label for="missile" class="form-label text-secondary required">验证码</label>
                                     <input id="missile" type="text" class="form-control" placeholder="请输入验证码" autocomplete="off" required>
                                 </div>
                             </div>
@@ -82,7 +87,7 @@
                         <div class="mb-2">
                             <label class="form-check">
                                 <input id="machine" type="checkbox" class="form-check-input"/>
-                                <span class="form-check-label">下次自动登录</span>
+                                <span class="form-check-label text-secondary">下次自动登录</span>
                             </label>
                         </div>
                         <input type="hidden" id="symmetric" th:value="${soup_spoon}" disabled>
@@ -120,7 +125,7 @@
         <!-- Photo -->
         <div class="bg-cover h-100 min-vh-100" th:style="|background-image: url(@{/herodotus/images/login-cover.jpg})|"></div>
     </div>
-</div>
+</main>
 <!-- Libs JS -->
 <script type="text/javascript" src="/webjars/jquery/dist/jquery.min.js" th:src="@{/webjars/jquery/dist/jquery.min.js}"></script>
 <script type="text/javascript" src="/webjars/bootstrap/dist/js/bootstrap.min.js" th:src="@{/webjars/bootstrap/dist/js/bootstrap.min.js}"></script>

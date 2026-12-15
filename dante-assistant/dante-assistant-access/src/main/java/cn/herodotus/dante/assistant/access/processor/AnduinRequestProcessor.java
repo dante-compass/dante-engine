@@ -33,7 +33,8 @@ import cn.hutool.v7.core.util.EnumUtil;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.dromara.anduin.config.AuthConfig;
-import org.dromara.anduin.config.AuthDefaultSource;
+import org.dromara.anduin.definition.AuthRequest;
+import org.dromara.anduin.enums.AuthDefaultSource;
 import org.dromara.anduin.request.*;
 import org.dromara.anduin.utils.AuthStateUtils;
 
@@ -48,8 +49,8 @@ import java.util.stream.Collectors;
  */
 public class AnduinRequestProcessor {
 
-    private AnduinProperties anduinProperties;
-    private AnduinStateStampManager anduinStateStampManager;
+    private final AnduinProperties anduinProperties;
+    private final AnduinStateStampManager anduinStateStampManager;
 
     public AnduinRequestProcessor(AnduinProperties anduinProperties, AnduinStateStampManager anduinStateStampManager) {
         this.anduinProperties = anduinProperties;

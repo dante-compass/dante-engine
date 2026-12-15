@@ -29,7 +29,7 @@ import cn.herodotus.dante.assistant.access.constant.AccessConstants;
 import cn.herodotus.dante.assistant.access.properties.AnduinProperties;
 import cn.herodotus.dante.cache.definition.AbstractStampManager;
 import cn.hutool.v7.core.data.id.IdUtil;
-import org.dromara.anduin.cache.AuthStateCache;
+import org.dromara.anduin.definition.AuthStateCache;
 
 /**
  * <p>Description: 自定义Anduin State Cache </p>
@@ -49,13 +49,8 @@ public class AnduinStateStampManager extends AbstractStampManager<String, String
     }
 
     @Override
-    public void cache(String key, String value) {
+    public void set(String key, String value) {
         this.put(key, value);
-    }
-
-    @Override
-    public boolean containsKey(String key) {
-        return this.containKey(key);
     }
 
     @Override
