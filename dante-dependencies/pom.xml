@@ -56,6 +56,11 @@
         <tag>HEAD</tag>
     </scm>
 
+    <issueManagement>
+        <system>Gitee</system>
+        <url>https://gitee.com/dante-compass/dante-engine/issues</url>
+    </issueManagement>
+
     <url>https://www.herodotus.cn</url>
 
     <organization>
