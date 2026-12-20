@@ -81,6 +81,9 @@ public class SysElement extends AbstractSysEntity {
     @Column(name = "icon", length = 100)
     private String icon;
 
+    @Column(name = "activated_icon", length = 100)
+    private String activatedIcon;
+
     @JsonProperty("isHaveChild")
     @Column(name = "have_child")
     private Boolean haveChild = false;
@@ -191,6 +194,14 @@ public class SysElement extends AbstractSysEntity {
         this.icon = icon;
     }
 
+    public String getActivatedIcon() {
+        return activatedIcon;
+    }
+
+    public void setActivatedIcon(String activatedIcon) {
+        this.activatedIcon = activatedIcon;
+    }
+
     public Boolean getHaveChild() {
         return haveChild;
     }
@@ -247,11 +258,11 @@ public class SysElement extends AbstractSysEntity {
         this.menuScenario = menuScenario;
     }
 
-    public ClientType getApplicationType() {
+    public ClientType getClientType() {
         return clientType;
     }
 
-    public void setApplicationType(ClientType clientType) {
+    public void setClientType(ClientType clientType) {
         this.clientType = clientType;
     }
 
@@ -289,6 +300,7 @@ public class SysElement extends AbstractSysEntity {
                 .add("redirect", redirect)
                 .add("title", title)
                 .add("icon", icon)
+                .add("activatedIcon", activatedIcon)
                 .add("haveChild", haveChild)
                 .add("notKeepAlive", notKeepAlive)
                 .add("hideAllChild", hideAllChild)
