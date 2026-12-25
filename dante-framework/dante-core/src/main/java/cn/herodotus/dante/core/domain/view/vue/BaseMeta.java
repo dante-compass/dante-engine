@@ -27,6 +27,7 @@ package cn.herodotus.dante.core.domain.view.vue;
 
 import cn.herodotus.dante.core.domain.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.common.base.MoreObjects;
 
 /**
  * <p>Description: Vue Router Meta 属性定义 </p>
@@ -38,6 +39,7 @@ public class BaseMeta implements BaseEntity {
 
     private String title;
     private String icon;
+    private String activatedIcon;
     @JsonProperty("isNotKeepAlive")
     private Boolean notKeepAlive = false;
     @JsonProperty("isIgnoreAuth")
@@ -59,6 +61,14 @@ public class BaseMeta implements BaseEntity {
         this.icon = icon;
     }
 
+    public String getActivatedIcon() {
+        return activatedIcon;
+    }
+
+    public void setActivatedIcon(String activatedIcon) {
+        this.activatedIcon = activatedIcon;
+    }
+
     public Boolean getNotKeepAlive() {
         return notKeepAlive;
     }
@@ -73,5 +83,16 @@ public class BaseMeta implements BaseEntity {
 
     public void setIgnoreAuth(Boolean ignoreAuth) {
         this.ignoreAuth = ignoreAuth;
+    }
+
+    @Override
+    public String toString() {
+        return MoreObjects.toStringHelper(this)
+                .add("title", title)
+                .add("icon", icon)
+                .add("activatedIcon", activatedIcon)
+                .add("notKeepAlive", notKeepAlive)
+                .add("ignoreAuth", ignoreAuth)
+                .toString();
     }
 }

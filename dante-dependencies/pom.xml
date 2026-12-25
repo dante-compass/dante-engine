@@ -31,7 +31,7 @@
     <parent>
         <groupId>cn.herodotus.ecosystem</groupId>
         <artifactId>herodotus-ecosystem-dependencies</artifactId>
-        <version>4.2.0.0</version>
+        <version>4.2.1.0</version>
         <relativePath/>
     </parent>
 
@@ -42,13 +42,10 @@
 
     <description>Dante Cloud 云原生微服务基座组件库 Dante Engine Dependencies</description>
 
-    <url>https://github.com/dante-compass/dante-engine</url>
-
     <licenses>
         <license>
             <name>Apache License Version 2.0</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
-            <distribution>repo</distribution>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
         </license>
     </licenses>
 
@@ -56,10 +53,18 @@
         <url>https://github.com/dante-compass/dante-engine</url>
         <connection>scm:git:git@github.com:dante-compass/dante-engine.git</connection>
         <developerConnection>scm:git:git@github.com:dante-compass/dante-engine.git</developerConnection>
+        <tag>HEAD</tag>
     </scm>
 
+    <issueManagement>
+        <system>Gitee</system>
+        <url>https://gitee.com/dante-compass/dante-engine/issues</url>
+    </issueManagement>
+
+    <url>https://www.herodotus.cn</url>
+
     <organization>
-        <name>dromara</name>
+        <name>Dromara</name>
         <url>https://dromara.org</url>
     </organization>
 
@@ -68,7 +73,7 @@
             <id>herodotus-ecosystem</id>
             <name>码匠君</name>
             <email>herodotus@aliyun.com</email>
-            <organization>dromara</organization>
+            <organization>Dromara</organization>
             <organizationUrl>https://dromara.org</organizationUrl>
             <url>https://github.com/herodotus-ecosystem</url>
         </developer>

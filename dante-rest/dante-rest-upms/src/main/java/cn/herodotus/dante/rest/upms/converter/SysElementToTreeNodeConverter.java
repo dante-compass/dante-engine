@@ -89,6 +89,7 @@ public class SysElementToTreeNodeConverter implements Converter<SysElement, Tree
 
     private void setBaseMeta(SysElement sysMenu, BaseMeta meta) {
         meta.setIcon(sysMenu.getIcon());
+        meta.setActivatedIcon(sysMenu.getActivatedIcon());
         meta.setTitle(sysMenu.getTitle());
         meta.setIgnoreAuth(sysMenu.getIgnoreAuth());
         meta.setNotKeepAlive(sysMenu.getNotKeepAlive());
