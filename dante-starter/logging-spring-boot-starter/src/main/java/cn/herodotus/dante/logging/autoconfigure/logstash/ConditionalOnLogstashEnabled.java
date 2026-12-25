@@ -26,7 +26,7 @@
 package cn.herodotus.dante.logging.autoconfigure.logstash;
 
 import cn.herodotus.dante.core.constant.BaseConstants;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 
 import java.lang.annotation.*;
 
@@ -39,6 +39,6 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Documented
-@ConditionalOnProperty(prefix = BaseConstants.PROPERTY_LOG_LOGSTASH, name = BaseConstants.PROPERTY_ENABLED, havingValue = "true")
+@ConditionalOnBooleanProperty(prefix = BaseConstants.PROPERTY_LOG_LOGSTASH, name = BaseConstants.PROPERTY_ENABLED)
 public @interface ConditionalOnLogstashEnabled {
 }

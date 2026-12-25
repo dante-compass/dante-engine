@@ -27,7 +27,7 @@ package cn.herodotus.dante.assistant.access.condition;
 
 import cn.herodotus.dante.assistant.access.constant.AccessConstants;
 import cn.herodotus.dante.core.constant.BaseConstants;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 
 import java.lang.annotation.*;
 
@@ -40,7 +40,7 @@ import java.lang.annotation.*;
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
-@ConditionalOnProperty(prefix = AccessConstants.PROPERTY_ACCESS_WXMPP, name = BaseConstants.PROPERTY_ENABLED, havingValue = "true")
+@ConditionalOnBooleanProperty(prefix = AccessConstants.PROPERTY_ACCESS_WXMPP, name = BaseConstants.PROPERTY_ENABLED)
 public @interface ConditionalOnWxmppEnabled {
 
 }

@@ -26,6 +26,7 @@
 package cn.herodotus.dante.cache.autoconfigure.annotation;
 
 import cn.herodotus.dante.cache.constant.CacheConstants;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.lang.annotation.*;
@@ -39,6 +40,6 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Documented
-@ConditionalOnProperty(value = CacheConstants.ITEM_REDISSON_ENABLED, havingValue = "true")
+@ConditionalOnBooleanProperty(value = CacheConstants.ITEM_REDISSON_ENABLED)
 public @interface ConditionalOnRedisson {
 }
